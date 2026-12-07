@@ -2,6 +2,7 @@ package ru.hogwarts.school.service;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import ru.hogwarts.school.model.Faculty;
 import ru.hogwarts.school.model.Student;
 import ru.hogwarts.school.repository.StudentRepository;
 
@@ -24,7 +25,7 @@ public class StudentServiceImpl implements StudentService {
     }
 
     @Override
-    public Student getStudent (long id) { return studentRepository.getById(id); }
+    public Student getStudent (long id) { return studentRepository.findById(id).orElse(null); }
 
     @Override
     public Student editStudent(long id, Student student) {
@@ -46,4 +47,19 @@ public class StudentServiceImpl implements StudentService {
     public List<Student> findByAgeBetween(int min, int max) {
         return studentRepository.findByAgeBetween(min, max);
     }
+
+    @Override
+    public Faculty getStudentFaculty(long id) {
+        return null;
+    }
+
+    @Override
+    public Faculty getSudentFaculty(long id){
+        Student student = getStudent(id);
+        if (student==null){
+            return null;
+        }
+        return student.getFaculty();
+    }
+
 }

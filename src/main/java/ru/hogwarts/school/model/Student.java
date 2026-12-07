@@ -8,7 +8,8 @@ import java.util.Objects;
 @Entity
 public class Student {
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
+    //@GeneratedValue(strategy = GenerationType.AUTO)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
     private String name;
     private int age;
@@ -17,6 +18,7 @@ public class Student {
     @JoinColumn(name = "faculty_id" )
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})//возникала ошибка при запросе списка студентов по возрасту и поэтому
     // было принято решение игнорировать служебные поля Hibernate в классе Student
+
     private Faculty faculty;
 
     public Student() {

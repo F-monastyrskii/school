@@ -45,12 +45,16 @@ public class FacultyServiceImpl implements FacultyService {
 
     @Override
     public List<Student> getFacultyStudents(long id) {
-        return List.of();
+        Faculty faculty = getFaculty(id);
+        if (faculty==null){
+            return null;
+        }
+        return faculty.getStudents();
     }
 
     @Override
     public List<Faculty> searchFacultiesByNameOrColor(String query) {
-        return facultyRepository.findByNameIgnoreCaseOrColorIgnoreCase(query, query);
+        return facultyRepository.findByNameContainingIgnoreCaseOrColorContainingIgnoreCase (query, query);
     }
 
 }
