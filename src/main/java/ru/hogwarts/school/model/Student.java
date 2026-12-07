@@ -1,11 +1,25 @@
 package ru.hogwarts.school.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import jakarta.persistence.*;
+
 import java.util.Objects;
 
+@Entity
 public class Student {
+    @Id
+    //@GeneratedValue(strategy = GenerationType.AUTO)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
     private String name;
     private int age;
+
+    @ManyToOne (fetch = FetchType.LAZY)
+    @JoinColumn(name = "faculty_id" )
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})//возникала ошибка при запросе списка студентов по возрасту и поэтому
+    // было принято решение игнорировать служебные поля Hibernate в классе Student
+
+    private Faculty faculty;
 
     public Student() {
     }
@@ -14,22 +28,10 @@ public class Student {
         this.id = id;
         this.name = name;
         this.age = age;
+        this.faculty = faculty;
     }
 
-    @Override
-    public boolean equals(Object o) {
-        if (this == o)
-            return true;
-        if (o == null || getClass() != o.getClass())
-            return false;
-        Student student = (Student) o;
-        return id == student.id && age == student.age && Objects.equals(name, student.name);
-    }
 
-    @Override
-    public int hashCode() {
-        return Objects.hash(id, name, age);
-    }
 
     @Override
     public String toString() {
@@ -62,5 +64,9 @@ public class Student {
 
     public void setAge(int age) {
         this.age = age;
+    }
+
+    public Faculty getFaculty() {
+        return faculty;
     }
 }
